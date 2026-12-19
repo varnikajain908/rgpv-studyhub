@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RGPV StudyHub</title>
+  <link rel="stylesheet" href="study.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <span class="logo">RGPV <b>StudyHub</b></span>
+    <nav id="nav">
+      <a href="#home">Home</a>
+      <a href="#upload">Upload Paper</a>
+      <a href="#notes">My Notes</a>
+      <a href="#flashcards">Flashcards</a>
+      <a href="#formulas">Formula Sheets</a>
+      <a href="#pyq">PYQ Analysis</a>
+      <a href="#ask">Ask AI</a>
+      <a href="#profile">Profile</a>
+    </nav>
+    <button id="themeBtn" class="btn ghost">Dark mode</button>
+  </header>
+
+  <main>
+
+    <!-- HOME -->
+    <section id="home" class="page">
+      <h1>Prepare your whole RGPV semester from past papers</h1>
+      <p class="muted">Upload a previous-year paper and get answers, notes, flashcards and a formula sheet from it.</p>
+      <a href="#upload" class="btn">Upload a paper</a>
+
+      <ol class="steps">
+        <li>Upload a PDF or photo</li>
+        <li>Questions extracted by unit and marks</li>
+        <li>Answers in Exam or Learn mode</li>
+        <li>Notes and flashcards</li>
+        <li>Formula sheet and repeat-question analysis</li>
+      </ol>
+
+      <div class="stats">
+        <div class="card"><h2 id="statPapers">0</h2><span>papers</span></div>
+        <div class="card"><h2 id="statQs">0</h2><span>questions</span></div>
+        <div class="card"><h2 id="statCards">0</h2><span>cards learned</span></div>
+      </div>
+
+      <h2>Uploaded papers</h2>
+      <div id="paperList"></div>
+    </section>
+
+    <!-- UPLOAD -->
+    <section id="upload" class="page">
+      <h1>Upload a question paper</h1>
+
+      <div class="card row">
+        <label>Branch
+          <select id="branch">
+            <option>CSE</option><option>IT</option><option>EC</option><option>EE</option>
+            <option>ME</option><option>Civil</option><option>AI &amp; DS</option><option>Other</option>
+          </select>
+        </label>
+        <label>Semester
+          <select id="sem">
+            <option>1</option><option>2</option><option>3</option><option>4</option>
+            <option>5</option><option>6</option><option>7</option><option>8</option>
+          </select>
+        </label>
+        <label>Subject (optional)
+          <input type="text" id="subject" placeholder="Data Structures">
+        </label>
+      </div>
+
+      <div class="dropzone">
+        <p><b>PDF, JPG or PNG</b></p>
+        <input type="file" id="fileInput" accept=".pdf,image/png,image/jpeg" multiple>
+      </div>
+
+      <p id="status" class="status" hidden></p>
+      <button id="generateBtn" class="btn">Generate study material</button>
+    </section>
+
+    <!-- MY NOTES -->
+    <section id="notes" class="page">
+      <div class="head">
+        <h1>My Notes</h1>
+        <select id="paperPicker"></select>
+      </div>
+
+      <div class="row">
+        <button class="btn small" data-mode="exam">Exam mode</button>
+        <button class="btn small ghost" data-mode="learn">Learn mode</button>
+      </div>
+
+      <div id="questionList"></div>
+
+      <h2>Study notes</h2>
+      <div class="row">
+        <button id="editNotes" class="btn small ghost">Edit notes</button>
+        <button id="downloadNotes" class="btn small ghost">Download</button>
+      </div>
+      <div id="notesView" class="card"></div>
+      <textarea id="notesEdit" hidden></textarea>
+    </section>
+
+    <!-- FLASHCARDS -->
+    <section id="flashcards" class="page">
+      <h1>Flashcards</h1>
+      <div class="row">
+        <button id="practiceBtn" class="btn small ghost">Practice mode</button>
+        <span id="learnedCount" class="muted"></span>
+      </div>
+      <div class="progress"><i id="progressBar"></i></div>
+
+      <span id="cardTopic" class="tag"></span>
+      <div id="flipCard" class="flip" tabindex="0">
+        <div class="flip-inner">
+          <div class="face front" id="cardFront"></div>
+          <div class="face back" id="cardBack"></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <button id="prevCard" class="btn small ghost">Previous</button>
+        <button id="learnedBtn" class="btn small">Learned</button>
+        <button id="reviseBtn" class="btn small ghost">Need revision</button>
+        <button id="nextCard" class="btn small ghost">Next</button>
+      </div>
+    </section>
+
+    <!-- FORMULA SHEETS -->
+    <section id="formulas" class="page">
+      <h1>Formula sheet</h1>
+      <div id="formulaList" class="grid"></div>
+    </section>
+
+    <!-- PYQ ANALYSIS -->
+    <section id="pyq" class="page">
+      <h1>PYQ analysis</h1>
+      <div class="card">
+        <h2>Questions per unit</h2>
+        <div id="unitBars"></div>
+      </div>
+      <div class="card">
+        <h2>Priority revision list</h2>
+        <ol id="priorityList"></ol>
+      </div>
+      <div class="card">
+        <h2>Repeated questions across papers</h2>
+        <p id="pyqInfo" class="muted"></p>
+        <button id="analyseBtn" class="btn small">Analyse papers</button>
+        <div id="pyqResult" class="answer"></div>
+      </div>
+    </section>
+
+    <!-- ASK AI -->
+    <section id="ask" class="page">
+      <h1>Ask AI</h1>
+      <div id="chatBox"></div>
+      <form id="chatForm" class="row">
+        <input type="text" id="chatInput" placeholder="Type your doubt">
+        <button class="btn">Ask</button>
+      </form>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="profile" class="page">
+      <h1>Profile</h1>
+      <div class="card">
+        <div id="profileInfo"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="study.js"></script>
+</body>
+</html>
